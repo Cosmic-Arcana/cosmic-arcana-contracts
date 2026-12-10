@@ -1,0 +1,58 @@
+name: CI
+
+# Consumers install this package straight from the repository
+# (github:Cosmic-Arcana/cosmic-arcana-contracts#semver:^0.1.1), so publishing a version means
+# creating its tag. An existing tag is never moved.
+
+on:
+  push:
+    branches: [development, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contracts-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  tag:
+    name: tag version
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create the version tag if it is new
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          if git rev-parse "v$version" > /dev/null 2>&1; then
+            echo "v$version already exists; bump the version in package.json to release a new one"
+            exit 0
+          fi
+          git tag "v$version"
+          git push origin "v$version"
+          gh release create "v$version" --title "v$version" \
+            --notes "Contracts package. Consumers pin it as github:Cosmic-Arcana/cosmic-arcana-contracts#semver:^$version."
