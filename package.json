@@ -1,0 +1,40 @@
+{
+  "name": "@cosmic-arcana/contracts",
+  "version": "0.1.1",
+  "description": "Versioned wire contracts for Cosmic Arcana services",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
+    "format": "prettier --write \"src/**/*.ts\" && npm run lint",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "lint": "eslint \"src/**/*.ts\" --fix"
+  },
+  "dependencies": {
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "typescript": "^5.7.3",
+    "eslint": "^9.18.0",
+    "eslint-plugin-paths": "^1.1.0",
+    "eslint-plugin-prettier": "^5.2.2",
+    "eslint-config-prettier": "^10.0.1",
+    "prettier": "^3.4.2",
+    "typescript-eslint": "^8.20.0",
+    "tsc-alias": "^1.9.12"
+  }
+}
