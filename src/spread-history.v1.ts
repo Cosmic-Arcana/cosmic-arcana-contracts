@@ -1,4 +1,4 @@
-import type { SpreadCardV1 } from './spread-details.v1';
+import type { SpreadCardV1 } from './spread-details.v1.js';
 
 export interface SpreadHistoryItemV1 {
   spreadId: string;

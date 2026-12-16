@@ -1,5 +1,5 @@
-import { ContractViolationError } from '../contract-violation.error';
-import { isIsoDateTime, isNonEmptyString, requireField, requireRecord } from '../guards';
+import { ContractViolationError } from '../contract-violation.error.js';
+import { isIsoDateTime, isNonEmptyString, requireField, requireRecord } from '../guards.js';
 
 /**
  * Who the MCP server is serving. `userId` comes from the on-behalf-of token's `sub`, `agent` from

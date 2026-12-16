@@ -1,4 +1,4 @@
-import { isCorrelationId, isNonEmptyString, requireField, requireRecord } from './guards';
+import { isCorrelationId, isNonEmptyString, requireField, requireRecord } from './guards.js';
 
 export interface EventMeta {
   correlationId: string;

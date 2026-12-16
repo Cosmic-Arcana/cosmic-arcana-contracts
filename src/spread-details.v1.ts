@@ -1,4 +1,4 @@
-import { ContractViolationError } from './contract-violation.error';
+import { ContractViolationError } from './contract-violation.error.js';
 import {
   isBoolean,
   isIsoDateTime,
@@ -6,7 +6,7 @@ import {
   isUuid,
   requireField,
   requireRecord,
-} from './guards';
+} from './guards.js';
 
 // TODO(product): the card shape and prediction format are not defined yet. The card mirrors the
 // fields ai-service-api's draw already returns (positionKey, cardId, reversed).

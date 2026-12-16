@@ -1,3 +1,4 @@
+import 'reflect-metadata';
 import { Type } from 'class-transformer';
 import {
   Allow,
@@ -14,7 +15,7 @@ import {
   MaxLength,
   ValidateNested,
 } from 'class-validator';
-import { TAROT_SHUFFLE_OPTIONS } from './tarot-message-patterns';
+import { TAROT_SHUFFLE_OPTIONS } from './tarot-message-patterns.js';
 
 export class AuthenticatedRpcMetaDto {
   @IsString()

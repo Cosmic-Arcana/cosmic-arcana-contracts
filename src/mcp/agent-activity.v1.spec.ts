@@ -1,6 +1,6 @@
-import { ContractViolationError } from '../contract-violation.error';
-import { parseAgentActivityEventV1 } from './agent-activity.v1';
-import { parseReadingSummaryV1 } from './reading-summary.v1';
+import { ContractViolationError } from '../contract-violation.error.js';
+import { parseAgentActivityEventV1 } from './agent-activity.v1.js';
+import { parseReadingSummaryV1 } from './reading-summary.v1.js';
 
 const validEvent = {
   version: 1,

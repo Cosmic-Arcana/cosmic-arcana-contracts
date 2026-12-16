@@ -1,6 +1,6 @@
-import { ContractViolationError } from './contract-violation.error';
-import { parseEventEnvelope, type EventEnvelope } from './event-envelope';
-import { isIsoDateTime, isUuid, requireField, requireRecord } from './guards';
+import { ContractViolationError } from './contract-violation.error.js';
+import { parseEventEnvelope, type EventEnvelope } from './event-envelope.js';
+import { isIsoDateTime, isUuid, requireField, requireRecord } from './guards.js';
 
 export const SPREAD_CREATED_EVENT = 'spread.created';
 
