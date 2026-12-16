@@ -1,4 +1,4 @@
-import type { ReadingSummaryV1 } from './reading-summary.v1';
+import type { ReadingSummaryV1 } from './reading-summary.v1.js';
 
 /** Identity of the MCP server an agent connects to, and the tools it may call. */
 export const MCP_SERVER_NAME = 'cosmic-arcana-mcp';

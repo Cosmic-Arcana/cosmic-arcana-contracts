@@ -1,11 +1,11 @@
-import { ContractViolationError } from '../contract-violation.error';
+import { ContractViolationError } from '../contract-violation.error.js';
 import {
   isBoolean,
   isIsoDateTime,
   isNonEmptyString,
   requireField,
   requireRecord,
-} from '../guards';
+} from '../guards.js';
 
 /**
  * What the agent is allowed to see about a past reading. Deliberately a summary: the agent gets

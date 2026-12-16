@@ -1,3 +1,3 @@
-export * from './agent-activity.v1';
-export * from './reading-summary.v1';
-export * from './tools.v1';
+export * from './agent-activity.v1.js';
+export * from './reading-summary.v1.js';
+export * from './tools.v1.js';

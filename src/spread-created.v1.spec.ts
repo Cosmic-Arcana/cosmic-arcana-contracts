@@ -1,5 +1,5 @@
-import { ContractViolationError } from './contract-violation.error';
-import { parseSpreadCreatedEnvelope, parseSpreadCreatedV1 } from './spread-created.v1';
+import { ContractViolationError } from './contract-violation.error.js';
+import { parseSpreadCreatedEnvelope, parseSpreadCreatedV1 } from './spread-created.v1.js';
 
 const validEvent = {
   version: 1,
